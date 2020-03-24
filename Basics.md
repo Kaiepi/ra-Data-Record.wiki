@@ -138,6 +138,8 @@ All of these can be passed a record type and either a data structure or a record
 
 **When using these operators, it's important you bind, not assign, to variables!** If you don't, you'll lose typechecking for the operations you can perform with record instances. In addition, you cannot use `is` to type variables as record types because this calls the `STORE` method *after* the instance has been created to initialize data structures, which is incompatible with map record types.
 
+If you want to restore the original typing of a record instance, this can be done at any time by calling the `unrecord` method on it.
+
 ## Wrapping
 
 The data structure is wrapped with the record type, leaving its fields as is. Any missing fields in the data structure will cause this to die with `X::Data::Record::Missing`, and any extraneous fields will cause this to die with `X::Data::Record::Extraneous`.
