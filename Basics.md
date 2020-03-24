@@ -2,7 +2,7 @@
 
 Record types are a subkind of classes. These do a *delegate* role that implements the API for whatever kind of record type this is an instance of, all of which do the `Data::Record::Instance` role that stubs said API. These have a list of *fields*, which are provided when the type is created for use in typechecking, and a map of optional named *parameters*, with which the delegate role is parameterized.
 
-Additionally, there are record template type. These are parametric types which, upon parameterization, call a *body block* with its type parameters to produce a record type with the *fields* it returns. This is handled similarly to how role groups handle parameterization.
+Additionally, there are record template types. These are parametric types which, upon parameterization, call a *body block* with its type parameters to produce a record type with the *fields* it returns. This is handled similarly to how role groups handle parameterization.
 
 The HOWs for these two kinds provide metamethods for reflection purposes, but are not documented on this page.
 
