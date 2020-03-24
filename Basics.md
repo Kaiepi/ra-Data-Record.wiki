@@ -1,6 +1,6 @@
 # What are record types?
 
-Record types are a subkind of classes. These do a *delegate* role that implements the API for whatever kind of record type this is an instance of, all of which do the `Data::Record::Instance` role that stubs said API. These have a list of *fields*, which are provided when the type is created for use in typechecking, and a map of optional named *parameters*, with which the delegate role is parameterized.
+Record types are a subkind of classes. These do a *delegate* role that implements the API for whatever kind of record type this is an instance of, all of which do the `Data::Record::Instance` role that stubs said API (which is exported from `Data::Record`). These have a list of *fields*, which are provided when the type is created for use in typechecking, and a map of optional named *parameters*, with which the delegate role is parameterized.
 
 Additionally, there are record template types. These are parametric types which, upon parameterization, call a *body block* with its type parameters to produce a record type with the *fields* it returns. This is handled similarly to how role groups handle parameterization.
 
@@ -16,7 +16,7 @@ There are three kinds of record types included with this library. These are crea
 proto sub circumfix:«<@ @>»(|) {*}
 ```
 
-This operator creates record types for tuple-like lists, which may optionally be named. `Data::Record::Tuple` is the delegate role for these types.
+This operator creates record types for tuple-like lists, which may optionally be named. `Data::Record::Tuple` is the delegate role for these types, which is exported from `Data::Record`.
 
 ```perl6
 multi sub circumfix:«<@ @>»(+values, Str:_ :$name --> Mu)
@@ -44,7 +44,7 @@ say (1, 2) ~~ IntTuple; # OUTPUT: True
 proto sub circumfix:<[@ @]>(|) {*}
 ```
 
-This creates record types for lists, which may optionally be named. `Data::Record::List` is the delegate role for these types.
+This creates record types for lists, which may optionally be named. `Data::Record::List` is the delegate role for these types, which is exported from `Data::Record`.
 
 ```perl6
 multi sub circumfix:<[@ @]>(+values, Str:_ :$name --> Mu)
@@ -74,7 +74,7 @@ Multi-field list record types for typing flat, repeated lists are planned, but a
 proto sub circumfix:<{@ @}>(|) {*}
 ```
 
-This operator creates record types for maps, which may optionally be named. `Data::Record::Map` is the delegate role for these types. In order for a map to typecheck against a map record type, its pairs must match the record type's fields exactly. Structural typing for maps (where extra fields not in the record type would be allowed) is planned, but is currently NYI.
+This operator creates record types for maps, which may optionally be named. `Data::Record::Map` is the delegate role for these types, which is exported from `Data::Record`. In order for a map to typecheck against a map record type, its pairs must match the record type's fields exactly. Structural typing for maps (where extra fields not in the record type would be allowed) is planned, but is currently NYI.
 
 ```perl6
 multi sub circumfix:<{@ @}>(Pair:D $pair is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
