@@ -136,7 +136,7 @@ proto sub infix:«(<>)»(|) {*}
 
 All of these can be passed a record type and either a data structure or a record instance. When a record instance is passed, it will get retyped to the record type on the other side.
 
-**When using these operators, it's important you bind, not assign, to variables!** If you don't, you'll lose typechecking for the operations you can perform with record instances. In addition, you cannot use `is` to type variables as record types because this calls the `STORE` method *after* the instance has been created to initialize data structures, which is incompatible with map record types.
+**When using these operators, it's important you bind, not assign, to variables!** If you don't, you'll lose typechecking for the operations you can perform with record instances. In addition, you cannot use `is` to type variables as record types because this calls the `STORE` method *after* the instance has been created to initialize data structures. This behaviour is simply incompatible with record types.
 
 If you want to restore the original typing of a record instance, this can be done at any time by calling the `unrecord` method on it.
 
