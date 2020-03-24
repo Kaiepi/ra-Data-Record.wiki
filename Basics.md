@@ -55,7 +55,7 @@ The first candidate produces a list record type given one field. All values in t
 
 ```perl6
 my constant IntList = [@ Int:D @] :name('IntList');
-say (1...10) ~~ IntList; # OUTPUT: True
+say @(1...10) ~~ IntList; # OUTPUT: True
 ```
 
 The second candidate produces a list record type given a body block:
