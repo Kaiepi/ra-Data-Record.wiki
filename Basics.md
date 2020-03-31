@@ -108,7 +108,7 @@ As you've probably seen above, typechecking against record types can be done by 
 my constant StrList = [@ Str:D @] :name('StrList');
 
 proto sub is-str-list(Any --> Bool:D)             {*}
-multi sub is-str-list($ where StrList:D --> True) { }
+multi sub is-str-list(@ where StrList:D --> True) { }
 multi sub is-str-list(Any --> False)              { }
 
 say is-str-list <foo bar baz>; # OUTPUT: True
