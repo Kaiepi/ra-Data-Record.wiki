@@ -74,7 +74,7 @@ Multi-field list record types for typing flat, repeated lists are planned, but a
 proto sub circumfix:<{@ @}>(|) {*}
 ```
 
-This operator creates record types for maps, which may optionally be named. `Data::Record::Map` is the delegate role for these types, which is exported from `Data::Record`. In order for a map to typecheck against a map record type, its pairs must match the record type's fields exactly. Structural typing for maps (where extra fields not in the record type would be allowed) is planned, but is currently NYI.
+This operator creates record types for maps, which may optionally be named. `Data::Record::Map` is the delegate role for these types, which is exported from `Data::Record`. In order for a map to typecheck against a map record type normally, its pairs must match the record type's fields exactly. However, if the `:structural` adverb is passed, a structural map type is created, which allows extraneous fields to exist in the type.
 
 ```perl6
 multi sub circumfix:<{@ @}>(Pair:D $pair is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
