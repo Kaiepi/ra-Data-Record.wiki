@@ -93,7 +93,7 @@ say { name => 'Ben Davies', contact => '555-8008-1355' } ~~ Contact; # OUTPUT: T
 The third candidate creates a map record template type given a body block:
 
 ```perl6
-my constant PValue   = {@{ id => Int:D, value => $_ }@};
+my constant PValue   = {@{ id => Int:D, value => $_ }@} :name('PValue');
 my constant StrValue = PValue[Str:D];
 say { id => 1, value => 'sup lol' } ~~ StrValue; # OUTPUT: True
 ```
