@@ -51,12 +51,24 @@ multi sub circumfix:<[@ @]>(+values, Str:_ :$name --> Mu)
 multi sub circumfix:<[@ @]>(Block:D $block is raw, Str:_ :$name --> Mu)
 ```
 
-The first candidate produces a list record type given one field. All values in the list must match this field:
+The first candidate produces a list record type given a list of fields. If there is one field, all values in the list must match this field:
 
 ```perl6
 my constant IntList = [@ Int:D @] :name('IntList');
 say @(1...10) ~~ IntList; # OUTPUT: True
 ```
+
+If there is more than one field,  the list must have a length that divides by the number of fields, and values in the list must match the field at the value's index in the list modulo the number of fields. In other words, you wind up with a type for flat, repeated lists:
+
+```perl6
+my constant IntStrList = [@ Int:D, Str:D @] :name('IntStrList');
+say (1,) ~~ IntStrList;             # OUTPUT: False
+say (1, 'a') ~~ IntStrList;         # OUTPUT: True
+say (1, 'a', 2) ~~ IntStrList;      # OUTPUT: False
+say (1, 'a', 2, 'b') ~~ IntStrList; # OUTPUT: True
+```
+
+For lazy lists, no length checking is performed until the list is fully reified, so list record types can be used to type streams of values. More information on how this works will be explained later.
 
 The second candidate produces a list record type given a body block:
 
@@ -65,8 +77,6 @@ my constant PList   = [@{ $_ }@] :name('PList');
 my constant StrList = PList[Str:D];
 say <foo bar baz> ~~ StrList; # OUTPUT: True
 ```
-
-Multi-field list record types for typing flat, repeated lists are planned, but are currently NYI.
 
 ## Maps
 
