@@ -70,7 +70,7 @@ say (1, 'a', 2, 'b') ~~ IntStrList; # OUTPUT: True
 
 For lazy lists, no length checking is performed until the list is fully reified, so list record types can be used to type streams of values. More information on how this works will be explained later.
 
-The second candidate produces a list record type given a body block:
+The second candidate produces a list record template type given a body block:
 
 ```perl6
 my constant PList   = [@{ $_ }@] :name('PList');
