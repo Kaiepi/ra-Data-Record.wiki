@@ -19,7 +19,7 @@ proto sub circumfix:«<@ @>»(|) {*}
 This operator creates record types for tuple-like lists, which may optionally be named. `Data::Record::Tuple` is the delegate role for these types, which is exported from `Data::Record`.
 
 ```perl6
-multi sub circumfix:«<@ @>»(+values, Str:_ :$name --> Mu)
+multi sub circumfix:«<@ @>»(+@fields is raw, Str:_ :$name --> Mu)
 multi sub circumfix:«<@ @>»(Block:D $block is raw, Str:_ :$name --> Mu)
 ```
 
@@ -47,7 +47,7 @@ proto sub circumfix:<[@ @]>(|) {*}
 This creates record types for lists, which may optionally be named. `Data::Record::List` is the delegate role for these types, which is exported from `Data::Record`.
 
 ```perl6
-multi sub circumfix:<[@ @]>(+values, Str:_ :$name --> Mu)
+multi sub circumfix:<[@ @]>(+@values is raw, Str:_ :$name --> Mu)
 multi sub circumfix:<[@ @]>(Block:D $block is raw, Str:_ :$name --> Mu)
 ```
 
@@ -88,9 +88,8 @@ This operator creates record types for maps, which may optionally be named. `Dat
 
 ```perl6
 multi sub circumfix:<{@ @}>(Pair:D $pair is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
-multi sub circumfix:<{@ @}>(+pairs where pairs.all ~~ Pair:D, Str:_ :$name, Bool:D :$structural = False --> Mu)
+multi sub circumfix:<{@ @}>(+@pairs is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
 multi sub circumfix:<{@ @}>(Block:D $block is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
-multi sub circumfix:<{@ @}>(%not-a-block-wtf, Str:_ :$name, Bool:D :$structural = False --> Mu)
 ```
 
 The first two candidates create a map record type given any number of pairs as fields:
