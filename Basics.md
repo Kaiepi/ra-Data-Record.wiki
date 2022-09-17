@@ -19,8 +19,8 @@ proto sub circumfix:«<@ @>»(|) {*}
 This operator creates record types for tuple-like lists, which may optionally be named. `Data::Record::Tuple` is the delegate role for these types, which is exported from `Data::Record`.
 
 ```perl6
-multi sub circumfix:«<@ @>»(+@fields is raw, Str:_ :$name --> Mu)
-multi sub circumfix:«<@ @>»(Block:D $block is raw, Str:_ :$name --> Mu)
+multi sub circumfix:«<@ @>»(+@fields is raw, Str:_ :$name) is raw
+multi sub circumfix:«<@ @>»(Block:D $block is raw, Str:_ :$name) is raw
 ```
 
 The first candidate produces a new tuple record type given any number of fields:
@@ -47,8 +47,8 @@ proto sub circumfix:<[@ @]>(|) {*}
 This creates record types for lists, which may optionally be named. `Data::Record::List` is the delegate role for these types, which is exported from `Data::Record`.
 
 ```perl6
-multi sub circumfix:<[@ @]>(+@values is raw, Str:_ :$name --> Mu)
-multi sub circumfix:<[@ @]>(Block:D $block is raw, Str:_ :$name --> Mu)
+multi sub circumfix:<[@ @]>(+@values is raw, Str:_ :$name) is raw
+multi sub circumfix:<[@ @]>(Block:D $block is raw, Str:_ :$name) is raw
 ```
 
 The first candidate produces a list record type given a list of fields. If there is one field, all values in the list must match this field:
@@ -87,9 +87,9 @@ proto sub circumfix:<{@ @}>(|) {*}
 This operator creates record types for maps, which may optionally be named. `Data::Record::Map` is the delegate role for these types, which is exported from `Data::Record`. In order for a map to typecheck against a map record type normally, its pairs must match the record type's fields exactly. However, if the `:structural` adverb is passed, a structural map type is created, which allows extraneous pairs to exist in the type.
 
 ```perl6
-multi sub circumfix:<{@ @}>(Pair:D $pair is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
-multi sub circumfix:<{@ @}>(+@pairs is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
-multi sub circumfix:<{@ @}>(Block:D $block is raw, Str:_ :$name, Bool:D :$structural = False --> Mu)
+multi sub circumfix:<{@ @}>(Map:D $fields, Str:_ :$name, Bool:D :$structural = False) is raw
+multi sub circumfix:<{@ @}>(+@pairs is raw, Str:_ :$name, Bool:D :$structural = False) is raw
+multi sub circumfix:<{@ @}>(Block:D $block is raw, Str:_ :$name, Bool:D :$structural = False) is raw
 ```
 
 The first two candidates create a map record type given any number of pairs as fields:
@@ -106,8 +106,6 @@ my constant PValue   = {@{ id => Int:D, value => $_ }@} :name('PValue');
 my constant StrValue = PValue[Str:D];
 say { id => 1, value => 'sup lol' } ~~ StrValue; # OUTPUT: True
 ```
-
-The fourth candidate dies with `X::Data::Record::Block`. A hash itself cannot be a field for a map record type, but it's possible for users to accidentally pass one when attempting to pass a block.
 
 # Typechecking
 
